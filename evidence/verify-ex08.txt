@@ -1,0 +1,46 @@
+﻿=== Ex08 Task 1: npm run show:bookings ===
+
+> show:bookings
+> node server/show-bookings.js
+
+┌─────────┬────┬─────────┬───────┬──────────────────┬──────────────┬────────────┬──────────┬──────────────┬───────────┐
+│ (index) │ id │ room_id │ owner │ title            │ date         │ start_time │ end_time │ cancelled_at │ equipment │
+├─────────┼────┼─────────┼───────┼──────────────────┼──────────────┼────────────┼──────────┼──────────────┼───────────┤
+│ 0       │ 1  │ 1       │ 'Nam' │ 'Họp nhóm tuần'  │ '2026-12-14' │ '09:00'    │ '10:00'  │ null         │ '[]'      │
+│ 1       │ 2  │ 3       │ 'Nam' │ 'Demo cho khách' │ '2026-12-15' │ '14:00'    │ '15:30'  │ null         │ '[]'      │
+│ 2       │ 3  │ 2       │ 'Hà'  │ 'Phỏng vấn'      │ '2026-12-14' │ '13:30'    │ '14:30'  │ null         │ '[]'      │
+└─────────┴────┴─────────┴───────┴──────────────────┴──────────────┴────────────┴──────────┴──────────────┴───────────┘
+node.exe : (node:6156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:6156) Exp...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== Ex08 Task 2: Live API Verification ===
+Initial bookings count: 3 equipment: [ '1:[]', '3:[]', '2:[]' ]
+POST valid [Micro, Máy chiếu]: 201 {"ok":true}
+POST without equipment: 201 {"ok":true}
+Created1 equipment (canonical order): ["Máy chiếu","Micro"]
+Created2 equipment (empty): []
+PATCH reschedule: 200 {"ok":true,"booking":{"id":6,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Hop co thiet bi","date":"2026-12-16","startTime":"11:00","endTime":"12:00","equipment":["Máy chiếu","Micro"]}}
+POST invalid [Tivi]: 400 {"error":"Thiết bị không hợp lệ"}
+Final active count (should be 5, no Tivi booking): 5
+
+=== Ex08 Build ===
+
+> build
+> vite build
+
+[36mvite v7.1.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2mdist/[22m[35massets/index-Cmj0ew6L.css  [39m[1m[2m  3.21 kB[22m[1m[22m[2m │ gzip:  0.98 kB[22m
+[2mdist/[22m[36massets/index-Chv5qZ-6.js   [39m[1m[2m194.57 kB[22m[1m[22m[2m │ gzip: 61.27 kB[22m
+[32m✓ built in 1.25s[39m
+
